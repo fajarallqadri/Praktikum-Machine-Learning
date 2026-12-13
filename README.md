@@ -1,7 +1,7 @@
 # Praktikum-Machine-Learning
-**Nama:** Fajar Al Qadri
+**Nama :** Fajar Al Qadri
 
-**NIM:** 202343500184
+**NPM :** 202343500184
 
 ---
 
