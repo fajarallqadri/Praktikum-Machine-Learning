@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasifikasi Bunga Iris - KNN</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;color:#222}
+  .wrap{max-width:860px;margin:auto;padding:24px}
+  h1{margin-bottom:4px} .sub{color:#666;margin-top:0}
+  .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid #ddd;padding:6px 10px;text-align:center}
+  th{background:#eef1f5}
+  label{display:block;margin:10px 0 4px;font-weight:bold}
+  input{width:100%;padding:8px;box-sizing:border-box}
+  button{margin-top:14px;padding:10px 20px;background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+  .hasil{margin-top:14px;padding:12px;background:#e8f5e9;border-radius:6px;font-size:18px}
+  .error{margin-top:14px;padding:12px;background:#fdecea;border-radius:6px}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body><div class="wrap">
+  <h1>Klasifikasi Bunga Iris</h1>
+  <p class="sub">Machine Learning &middot; Algoritma K-Nearest Neighbors (K=5)</p>
+
+  <div class="card">
+    <h2>1. Dataset</h2>
+    <p>Dataset Iris: <b>{{ total }}</b> data, 4 fitur, 3 kelas
+      ({% for k,v in distribusi.items() %}{{ k }}: {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}).
+      Data latih: <b>{{ n_train }}</b>, data uji: <b>{{ n_test }}</b>.</p>
+    <div class="scroll"><table>
+      <tr>{% for k in kolom %}<th>{{ k }}</th>{% endfor %}</tr>
+      {% for row in preview %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+    </table></div>
+    <p style="font-size:13px;color:#666">Menampilkan 10 baris pertama. Data lengkap: <code>data/iris.csv</code></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Evaluasi Model</h2>
+    <p>Akurasi pada data uji: <b>{{ akurasi }}%</b></p>
+    <table>
+      <tr><th>Aktual \ Prediksi</th>{% for k in kelas %}<th>{{ k }}</th>{% endfor %}</tr>
+      {% for i in range(kelas|length) %}
+      <tr><th>{{ kelas[i] }}</th>{% for v in cm[i] %}<td>{{ v }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table>
+    <p style="font-size:13px;color:#666">Tabel di atas adalah confusion matrix.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Coba Prediksi</h2>
+    <form method="post">
+      {% for f in fitur %}
+      <label>{{ f }} (cm)</label>
+      <input type="number" step="any" name="{{ f }}" value="{{ nilai[f] }}" required>
+      {% endfor %}
+      <button type="submit">Prediksi</button>
+    </form>
+    {% if hasil %}<div class="hasil">Hasil prediksi: <b>{{ hasil }}</b></div>{% endif %}
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  </div>
+</div></body></html>
